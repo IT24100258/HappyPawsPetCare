@@ -23,6 +23,7 @@ public class AppointmentDAO {
         a.setStatus(rs.getString("status"));
         Timestamp cts = rs.getTimestamp("created_at");
         a.setCreatedAt(cts != null ? cts.toLocalDateTime() : null);
+        a.setPhoneNo(rs.getString("phoneNo"));
         return a;
     }
 

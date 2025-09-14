@@ -11,8 +11,9 @@ public class Appointment {
     private LocalDateTime scheduledAt;
     private String status;
     private LocalDateTime createdAt;
+    private String phoneNo;
 
-    public Appointment(Integer appointmentId, String petUid, Integer ownerId, Integer staffId, String type, LocalDateTime scheduledAt, String status, LocalDateTime createdAt) {
+    public Appointment(Integer appointmentId, String petUid, Integer ownerId, Integer staffId, String type, LocalDateTime scheduledAt, String status, LocalDateTime createdAt, String phoneNo) {
         this.appointmentId = appointmentId;
         this.petUid = petUid;
         this.ownerId = ownerId;
@@ -21,6 +22,7 @@ public class Appointment {
         this.scheduledAt = scheduledAt;
         this.status = status;
         this.createdAt = createdAt;
+        this.phoneNo = phoneNo;
     }
 
     public Appointment() {
@@ -88,5 +90,13 @@ public class Appointment {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getPhoneNo() {
+        return phoneNo;
+    }
+
+    public void setPhoneNo(String phoneNo) {
+        this.phoneNo = phoneNo;
     }
 }

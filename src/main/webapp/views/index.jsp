@@ -222,53 +222,6 @@
     </div>
 </section>
 
-<!-- BOOKING / CTA -->
-<section id="booking" class="py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal rounded-3xl p-8 md:p-10 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft">
-            <h2 class="font-display text-2xl md:text-3xl font-bold">Book your appointment</h2>
-            <p class="mt-2 text-slate-600 dark:text-slate-300">Send your request and we'll confirm by email or SMS.</p>
-            <form onsubmit="event.preventDefault(); handleBooking();" class="mt-8 grid sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="text-xs text-slate-500">Your name</label>
-                    <input required class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 focus:outline-none focus:shadow-glow" />
-                </div>
-                <div>
-                    <label class="text-xs text-slate-500">Email</label>
-                    <input type="email" required class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 focus:outline-none focus:shadow-glow" />
-                </div>
-                <div>
-                    <label class="text-xs text-slate-500">Pet's name</label>
-                    <input required class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
-                </div>
-                <div>
-                    <label class="text-xs text-slate-500">Service</label>
-                    <select class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2">
-                        <option>Veterinary</option>
-                        <option>Grooming</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-xs text-slate-500">Preferred date</label>
-                    <input type="date" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
-                </div>
-                <div>
-                    <label class="text-xs text-slate-500">Time</label>
-                    <input type="time" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
-                </div>
-                <div class="sm:col-span-2">
-                    <label class="text-xs text-slate-500">Notes</label>
-                    <textarea rows="3" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2"></textarea>
-                </div>
-                <div class="sm:col-span-2">
-                    <button class="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium shadow-soft">Send request</button>
-                </div>
-            </form>
-            <p id="bookingMsg" class="mt-4 hidden text-emerald-700 dark:text-emerald-400 text-sm">Thank you! We’ll confirm shortly.</p>
-        </div>
-    </div>
-</section>
-
 <!-- CONTACT / FOOTER -->
 <%@ include file= "footer.jsp" %>
 

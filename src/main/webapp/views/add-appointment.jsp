@@ -63,8 +63,7 @@
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
     <div class="flex items-center justify-between gap-4 reveal">
       <div>
-        <h1 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">Add
-            Model.AppointmentManagement.Appointment</h1>
+        <h1 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">Add Appointment</h1>
         <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Create a new booking for a pet owner.</p>
       </div>
       <div class="flex items-center gap-2">
@@ -109,13 +108,13 @@
         </div>
 
         <div>
-          <label for="ownerId" class="block text-sm font-medium mb-1">Model.AppointmentManagement.Owner ID <span class="text-rose-600">*</span></label>
+          <label for="ownerId" class="block text-sm font-medium mb-1">Owner ID <span class="text-rose-600">*</span></label>
           <input id="ownerId" name="ownerId" type="number" min="1" required
                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
         </div>
 
         <div>
-          <label for="staffId" class="block text-sm font-medium mb-1">Model.AppointmentManagement.Staff ID <span class="text-rose-600">*</span></label>
+          <label for="staffId" class="block text-sm font-medium mb-1">Staff ID <span class="text-rose-600">*</span></label>
           <input id="staffId" name="staffId" type="number" min="1" required
                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
         </div>
@@ -187,7 +186,7 @@
             : '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 1 0 9.79 9.79Z"/>';
   })();
 
-  // Prevent picking a past date
+
   (function setMinDateToday(){
     const d = new Date();
     const yyyy = d.getFullYear();

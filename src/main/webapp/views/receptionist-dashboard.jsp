@@ -159,7 +159,7 @@
         <tr>
           <th class="px-4 py-3 text-left">When</th>
           <th class="px-4 py-3 text-left">Pet UID</th>
-          <th class="px-4 py-3 text-left">Model.AppointmentManagement.Owner</th>
+          <th class="px-4 py-3 text-left">Owner</th>
           <th class="px-4 py-3 text-left">Type</th>
           <th class="px-4 py-3 text-left">Status</th>
           <th class="px-4 py-3 text-left">Actions</th>
@@ -182,7 +182,7 @@
         <tr>
           <th class="px-4 py-3 text-left">ID</th>
           <th class="px-4 py-3 text-left">Pet UID</th>
-          <th class="px-4 py-3 text-left">Model.AppointmentManagement.Owner</th>
+          <th class="px-4 py-3 text-left">Owner</th>
           <th class="px-4 py-3 text-left">Type</th>
           <th class="px-4 py-3 text-left">Completed at</th>
         </tr>
@@ -204,7 +204,7 @@
         <tr>
           <th class="px-4 py-3 text-left">ID</th>
           <th class="px-4 py-3 text-left">Pet UID</th>
-          <th class="px-4 py-3 text-left">Model.AppointmentManagement.Owner</th>
+          <th class="px-4 py-3 text-left">Owner</th>
           <th class="px-4 py-3 text-left">Type</th>
           <th class="px-4 py-3 text-left">Scheduled at</th>
           <th class="px-4 py-3 text-left">Actions</th>

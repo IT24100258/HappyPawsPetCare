@@ -68,8 +68,7 @@
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
     <div class="flex items-center justify-between gap-4 reveal">
       <div>
-        <h1 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">Reschedule / Edit
-          Model.AppointmentManagement.Appointment</h1>
+        <h1 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">Reschedule / Edit Appointment</h1>
         <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Update any details except Pet UID.</p>
       </div>
       <a href="<%= apcontext %>/"
@@ -101,13 +100,13 @@
         </div>
 
         <div>
-          <label class="block text-sm font-medium mb-1">Model.AppointmentManagement.Owner ID</label>
+          <label class="block text-sm font-medium mb-1">Owner ID</label>
           <input id="ownerId" type="number" min="1" required
                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
         </div>
 
         <div>
-          <label class="block text-sm font-medium mb-1">Model.AppointmentManagement.Staff ID</label>
+          <label class="block text-sm font-medium mb-1">Staff ID</label>
           <input id="staffId" type="number" min="1"
                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
         </div>
