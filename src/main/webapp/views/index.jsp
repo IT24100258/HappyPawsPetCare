@@ -1,3 +1,4 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -8,6 +9,21 @@
     <meta property="og:title" content="Meranga PetCare" />
     <meta property="og:description" content="A modern clinic & grooming experience for pets and their humans." />
     <meta property="og:type" content="website" />
+
+    <!-- EARLY THEME (must be first; matches header’s localStorage key 'theme') -->
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const shouldDark = saved ? (saved === 'dark') : prefersDark;
+                if (shouldDark) document.documentElement.classList.add('dark');
+                else document.documentElement.classList.remove('dark');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Fonts + Tailwind -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,16 +32,16 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora','Inter','system-ui','sans-serif'] },
+                    fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Sora','Inter','system-ui','sans-serif'] },
                     colors: {
                         brand: {
-                            50: '#effaff', 100: '#d7f0ff', 200: '#b2e1ff', 300: '#84cdff', 400: '#53b2ff',
-                            500: '#2f97ff', 600: '#1679e6', 700: '#0f5fba', 800: '#0f4c91', 900: '#113e75'
+                            50:'#effaff',100:'#d7f0ff',200:'#b2e1ff',300:'#84cdff',400:'#53b2ff',
+                            500:'#2f97ff',600:'#1679e6',700:'#0f5fba',800:'#0f4c91',900:'#113e75'
                         }
                     },
                     boxShadow: {
-                        soft: '0 10px 30px rgba(0,0,0,.06)',
-                        glow: '0 0 0 6px rgba(47,151,255,.10)'
+                        soft:'0 10px 30px rgba(0,0,0,.06)',
+                        glow:'0 0 0 6px rgba(47,151,255,.10)'
                     }
                 }
             },
@@ -46,7 +62,7 @@
 <body class="antialiased text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950">
 
 <!-- NAV -->
-<%@ include file= "header.jsp" %>
+<%@ include file="/views/common/header.jsp" %>
 
 <!-- HERO -->
 <section class="relative overflow-hidden">
@@ -55,13 +71,15 @@
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
         <div class="grid md:grid-cols-2 gap-10 items-center">
             <div class="reveal">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft text-xs font-medium mb-4">
-            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Trusted by 1,200+ pet owners
-          </span>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft text-xs font-medium mb-4">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Trusted by 1,200+ pet owners
+        </span>
                 <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.1] tracking-tight">
                     A smarter way to care for your <span class="text-brand-700">best friend</span>
                 </h1>
-                <p class="mt-5 text-slate-600 dark:text-slate-300 max-w-xl">Book appointments, track medical & grooming history, and manage pharmacy purchases in one secure place.</p>
+                <p class="mt-5 text-slate-600 dark:text-slate-300 max-w-xl">
+                    Book appointments, track medical & grooming history, and manage pharmacy purchases in one secure place.
+                </p>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <a href="#booking" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium shadow-soft">Book an appointment</a>
                     <a href="#features" class="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:shadow-soft">See features</a>
@@ -72,6 +90,7 @@
                     <div class="flex items-center gap-2"><svg class="h-4 w-4 fill-emerald-500" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> 24/7 portal</div>
                 </div>
             </div>
+
             <div class="reveal">
                 <div class="relative mx-auto w-full max-w-lg">
                     <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-brand-600/30 via-brand-400/20 to-brand-600/30 blur-2xl"></div>
@@ -80,9 +99,7 @@
                             <div class="h-10 w-10 rounded-xl bg-brand-600 text-white grid place-items-center shadow-soft">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-8 9a8 8 0 1 1 16 0H4Z"/></svg>
                             </div>
-                            <div>
-                                <p class="font-semibold">Book your session Today</p>
-                            </div>
+                            <div><p class="font-semibold">Book your session Today</p></div>
                         </div>
                         <div class="mt-6 grid grid-cols-2 gap-3">
                             <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
@@ -105,6 +122,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -114,10 +132,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl reveal">
             <h2 class="font-display text-3xl md:text-4xl font-bold">Everything you need in one place</h2>
-            <p class="mt-3 text-slate-600 dark:text-slate-300">From appointments to medical records and grooming-Happy Paws PetCare keeps it simple and secure.</p>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">From appointments to medical records and grooming—Happy Paws PetCare keeps it simple and secure.</p>
         </div>
         <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- card -->
             <div class="reveal p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-soft">
                 <div class="h-10 w-10 rounded-lg bg-emerald-100 text-emerald-700 grid place-items-center">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 0 1 2 2v3H4V4a2 2 0 0 1 2-2Zm14 7H4v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm-5 3h4v2h-4v-2Z"/></svg>
@@ -144,7 +161,7 @@
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z"/></svg>
                 </div>
                 <h3 class="mt-4 font-semibold">Shop & pharmacy</h3>
-                <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Inventory, sales, and low‑stock alerts built in.</p>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Inventory, sales, and low-stock alerts built in.</p>
             </div>
         </div>
     </div>
@@ -223,46 +240,27 @@
 </section>
 
 <!-- CONTACT / FOOTER -->
-<%@ include file= "footer.jsp" %>
+<%@ include file="/views/common/footer.jsp" %>
 
+<!-- Page-only scripts (no theme toggling here; header handles it) -->
 <script>
-    // Mobile nav toggle
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileNav = document.getElementById('mobileNav');
-    menuBtn?.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
-
-    // Dark mode toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const root = document.documentElement;
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme === 'dark') root.classList.add('dark');
-    themeToggle?.addEventListener('click', () => {
-        root.classList.toggle('dark');
-        const isDark = root.classList.contains('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        themeIcon.innerHTML = isDark
-            ? '<path d="M12 3.1a1 1 0 0 1 1.1.3 9 9 0 1 0 7.5 7.5 1 1 0 0 1 1.3 1.2A11 11 0 1 1 12 2a1 1 0 0 1 0 1.1Z"/>'
-            : '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 1 0 9.79 9.79Z"/>'
-    });
-
     // Reveal on scroll
     const observer = new IntersectionObserver(entries => {
         entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Booking + Subscribe demo handlers
+    // Example handlers (optional; keep if you use them)
     function handleBooking(){
-        document.getElementById('bookingMsg').classList.remove('hidden');
+        document.getElementById('bookingMsg')?.classList.remove('hidden');
     }
     function handleSubscribe(){
-        const email = document.getElementById('emailSub').value;
-        if(email.includes('@')) document.getElementById('subMsg').classList.remove('hidden');
+        const email = document.getElementById('emailSub')?.value || '';
+        if(email.includes('@')) document.getElementById('subMsg')?.classList.remove('hidden');
     }
 
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Year stamp (if footer has #year)
+    document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
 </script>
 </body>
 </html>
